@@ -1,0 +1,12 @@
+<div class="mw-period">
+  <% MyWork::DoneReport::PRESETS.each do |preset| %>
+    <%= link_to l(:"label_my_work_period_#{preset}"), my_work_view_path('done', period: preset),
+                class: "mw-period-preset#{' selected' if @period.preset == preset}" %>
+  <% end %>
+  <%= form_tag my_work_view_path('done'), method: :get, class: 'mw-period-form' do %>
+    <label><%= l(:label_my_work_period_from) %> <%= date_field_tag :from, @period.from.iso8601 %></label>
+    <label><%= l(:label_my_work_period_to) %> <%= date_field_tag :to, @period.to.iso8601 %></label>
+    <%= submit_tag l(:button_apply), name: nil, class: 'mw-btn' %>
+  <% end %>
+  <% if @period.clamped %><p class="mw-period-note"><%= l(:notice_my_work_period_clamped) %></p><% end %>
+</div>

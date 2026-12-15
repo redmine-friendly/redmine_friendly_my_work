@@ -1,0 +1,4 @@
+.mw-form-plan-chips { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 6px; vertical-align: middle; }
+.mw-form-plan-chip { padding: 1px 8px; border: 1px solid var(--mw-border, #d0d4da); border-radius: 999px; background: var(--mw-surface, #fff); color: inherit; font: inherit; font-size: 0.9em; cursor: pointer; }
+.mw-form-plan-chip:hover, .mw-form-plan-chip:focus-visible { border-color: var(--mw-accent, #2f6fb3); }
+.mw-form-plan-chip[aria-pressed="true"] { background: var(--mw-accent, #2f6fb3); border-color: var(--mw-accent, #2f6fb3); color: #fff; }

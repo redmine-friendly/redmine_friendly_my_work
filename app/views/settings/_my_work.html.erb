@@ -1,0 +1,78 @@
+<% flag = ->(k) { %w[1 true].include?(settings[k].to_s) } %>
+<% pmap = (settings['priority_map'].respond_to?(:to_h) ? settings['priority_map'].to_h.stringify_keys : {}) %>
+<% smap = (settings['completed_status_map'].respond_to?(:to_h) ? settings['completed_status_map'].to_h.stringify_keys : {}) %>
+<% stmap = (settings['start_status_map'].respond_to?(:to_h) ? settings['start_status_map'].to_h.stringify_keys : {}) %>
+<% opened = IssueStatus.where(is_closed: false).sorted.map { |s| [s.name, s.id] } %>
+<% closed = IssueStatus.where(is_closed: true).sorted.map { |s| [s.name, s.id] } %>
+<% priorities = IssuePriority.active.map { |p| [p.name, p.id] } %>
+<div class="box tabular settings">
+  <p>
+    <label for="settings_enabled">Enabled</label>
+    <%= hidden_field_tag 'settings[enabled]', '0', id: nil %>
+    <%= check_box_tag 'settings[enabled]', '1', flag.call('enabled'), id: 'settings_enabled' %>
+    <em class="info">Master switch. When off, the menu item disappears and all My Work pages and endpoints return 404.</em>
+  </p>
+  <p>
+    <label for="settings_menu_placement">Menu placement</label>
+    <%= select_tag 'settings[menu_placement]', options_for_select([['With plugins (theme submenu)', 'plugins'], ['Main menu, right after My page', 'primary']], settings['menu_placement'].to_s == 'primary' ? 'primary' : 'plugins'), id: 'settings_menu_placement' %>
+    <em class="info">Where the My Work item appears. The default Redmine theme shows it in the top menu after My page in both modes. Themes that move plugin items into a submenu show it in their main list with "Main menu". Other themes: see the documentation (View Customize).</em>
+  </p>
+  <p>
+    <label for="settings_include_group_issues">Include group issues</label>
+    <%= hidden_field_tag 'settings[include_group_issues]', '0', id: nil %>
+    <%= check_box_tag 'settings[include_group_issues]', '1', flag.call('include_group_issues'), id: 'settings_include_group_issues' %>
+    <em class="info">Issues assigned to the user's groups count as "mine" (like Redmine's "&lt;&lt; me &gt;&gt;" filter). Also changes Waiting for.</em>
+  </p>
+  <p>
+    <label for="settings_waiting_include_watched">Waiting for: include watched</label>
+    <%= hidden_field_tag 'settings[waiting_include_watched]', '0', id: nil %>
+    <%= check_box_tag 'settings[waiting_include_watched]', '1', flag.call('waiting_include_watched'), id: 'settings_waiting_include_watched' %>
+    <em class="info">Besides issues the user authored, Waiting for also lists open issues the user watches that are assigned to someone else.</em>
+  </p>
+  <p>
+    <label for="settings_unfinished_plans">Unfinished plans</label>
+    <%= select_tag 'settings[unfinished_plans]', options_for_select([['Roll over to the next working day', 'rollover'], ['Keep in the planned day', 'keep'], ['Move to the "Unfinished plan" section', 'stash']], MyWork::Rollover.normalize(settings['unfinished_plans'])), id: 'settings_unfinished_plans' %>
+    <em class="info">What happens to a personal plan from a past day that was not done (items past their due date always stay in Overdue). Roll over: shown in today, on Saturday and Sunday it waits in Friday and rolls to Monday. Keep: stays in its day in Week, not in Today. Section: listed in "Unfinished plan" at the top of Today and Week. The plan date itself never changes.</em>
+  </p>
+  <p>
+    <label for="settings_default_tracker_id">Default tracker for conversion</label>
+    <%= select_tag 'settings[default_tracker_id]', options_for_select([['(first allowed)', '']] + Tracker.sorted.map { |t| [t.name, t.id.to_s] }, settings['default_tracker_id'].to_s), id: 'settings_default_tracker_id' %>
+    <em class="info">Used when moving a personal task to a project, if the tracker is allowed there. Otherwise the first allowed tracker is used.</em>
+  </p>
+  <fieldset class="box">
+    <legend>Priority mapping (personal task to issue)</legend>
+    <% [['Normal', 0], ['High', 1], ['Urgent', 2]].each do |label, key| %>
+      <p>
+        <label><%= label %></label>
+        <%= select_tag "settings[priority_map][#{key}]", options_for_select([['(default priority)', '']] + priorities.map { |n, i| [n, i.to_s] }, pmap[key.to_s].to_s) %>
+      </p>
+    <% end %>
+    <em class="info">Issue priority set when a personal task is converted. Empty = Redmine default priority.</em>
+  </fieldset>
+  <fieldset class="box">
+    <legend>Done status per tracker</legend>
+    <% Tracker.sorted.each do |tracker| %>
+      <p>
+        <label><%= tracker.name %></label>
+        <%= select_tag "settings[completed_status_map][#{tracker.id}]", options_for_select([['(first allowed closed)', '']] + closed.map { |n, i| [n, i.to_s] }, smap[tracker.id.to_s].to_s) %>
+      </p>
+    <% end %>
+    <em class="info">Status used by the "done" check on issues. Only closed statuses are offered; if the workflow does not allow it for the user, the first allowed closed status is used, and without any the check is hidden.</em>
+  </fieldset>
+  <p>
+    <label for="settings_time_tracking_enabled">Time tracking</label>
+    <%= hidden_field_tag 'settings[time_tracking_enabled]', '0', id: nil %>
+    <%= check_box_tag 'settings[time_tracking_enabled]', '1', !settings.key?('time_tracking_enabled') || flag.call('time_tracking_enabled'), id: 'settings_time_tracking_enabled' %>
+    <em class="info">Timer in My Work, unlogged time queue and logging into Redmine spent time. When off, everything is hidden; recorded segments are kept.</em>
+  </p>
+  <fieldset class="box">
+    <legend>Status when a timer starts</legend>
+    <% Tracker.sorted.each do |tracker| %>
+      <p>
+        <label><%= tracker.name %></label>
+        <%= select_tag "settings[start_status_map][#{tracker.id}]", options_for_select([['(do not change)', '']] + opened.map { |n, i| [n, i.to_s] }, stmap[tracker.id.to_s].to_s) %>
+      </p>
+    <% end %>
+    <em class="info">Applied only when the issue is in the default status of its tracker and the workflow allows the transition. The timer starts even if the status cannot be changed.</em>
+  </fieldset>
+</div>

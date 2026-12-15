@@ -1,0 +1,10 @@
+<% if User.current.logged? && MyWork.enabled? %>
+<% mw_plan = MyWork::IssueActions.plan_date(User.current, issue) %>
+<% mw_timing = MyWork.time_tracking_enabled? && MyWork::Timer.new(User.current).running&.issue_id == issue.id %>
+<div class="mw-issue-plan attribute" data-issue-id="<%= issue.id %>" data-planned="<%= mw_plan&.iso8601 %>"
+     data-can-time="<%= MyWork::IssueActions.can_time?(User.current, issue) %>"
+     data-mine="<%= MyWork::IssueActions.assigned_to_me?(User.current, issue) %>" data-timing="<%= mw_timing %>">
+  <div class="label"><%= l(:label_my_work_my_plan) %>:</div>
+  <div class="value"><button type="button" class="mw-ia-plan" data-mw-action="plan-menu" aria-haspopup="menu" title="<%= l(:label_my_work_my_plan_hint) %>"><span class="mw-ia-plan-text"><%= mw_plan ? format_date(mw_plan) : l(:label_my_work_unplanned) %></span> &#9662;</button></div>
+</div>
+<% end %>

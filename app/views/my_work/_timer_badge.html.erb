@@ -1,0 +1,8 @@
+<% if User.current.logged? && MyWork.enabled? && MyWork.time_tracking_enabled? && !controller.class.name.start_with?('MyWork') %>
+  <% mw_seg = MyWork::Timer.new(User.current).running %>
+  <% if mw_seg || MyWork::IssueActions.page?(controller) %>
+    <%= stylesheet_link_tag 'my_work_timer', plugin: 'redmine_friendly_my_work' %>
+    <%= render partial: 'my_work/timer_pill', locals: { seg: mw_seg, inline: false } %>
+    <%= javascript_include_tag 'my_work_timer', plugin: 'redmine_friendly_my_work' %>
+  <% end %>
+<% end %>

@@ -1,0 +1,56 @@
+<% html_title l(:label_my_work) %>
+<% content_for :header_tags do %>
+  <%= stylesheet_link_tag 'my_work', plugin: 'redmine_friendly_my_work' %>
+  <%= stylesheet_link_tag 'task_panel', plugin: 'redmine_friendly_my_work' %>
+  <%= javascript_include_tag 'task_panel', plugin: 'redmine_friendly_my_work', defer: true %>
+  <%= javascript_include_tag 'my_work', plugin: 'redmine_friendly_my_work', defer: true %>
+  <%= javascript_include_tag 'my_work_search', plugin: 'redmine_friendly_my_work', defer: true %>
+  <%= javascript_include_tag 'my_work_board', plugin: 'redmine_friendly_my_work', defer: true if @view == 'week' %>
+  <% if MyWork.time_tracking_enabled? %>
+    <%= stylesheet_link_tag 'my_work_timer', plugin: 'redmine_friendly_my_work' %>
+    <%= javascript_include_tag 'my_work_timer', plugin: 'redmine_friendly_my_work', defer: true %>
+    <%= javascript_include_tag 'my_work_time', plugin: 'redmine_friendly_my_work', defer: true %>
+  <% end %>
+  <%= render partial: 'my_work/config' %>
+  <% if (mw_cl = MyWork::TaskChecklist.js_config(Redmine::Utils.relative_url_root)) %>
+    <%= javascript_tag "window.MyWorkChecklist = #{raw mw_cl.to_json};" %>
+    <%= javascript_include_tag 'task_checklist', plugin: 'redmine_friendly_my_work', defer: true %>
+  <% end %>
+<% end %>
+
+<div id="my-work" class="mw<%= ' mw--board' if @query_view == 'board' %>" data-view="<%= @query_view %>" data-start="<%= @week_start&.iso8601 %>">
+  <div class="mw-header">
+    <h2><%= l(:"label_my_work_view_#{@view}") %></h2>
+    <div class="mw-date"><%= day_name(@today.wday) %> <%= format_date(@today) %></div>
+    <%= render partial: 'my_work/search' %>
+    <%= render partial: 'my_work/timer_bar' if MyWork.time_tracking_enabled? %>
+  </div>
+  <%= render partial: 'my_work/timer_pill', locals: { seg: MyWork::Timer.new(User.current).running, inline: true } if MyWork.time_tracking_enabled? %>
+  <%= render partial: 'my_work/tabs' %>
+  <%= render partial: 'my_work/week_nav' if @view == 'week' %>
+
+  <% if @view == 'time' %>
+    <%= render partial: 'my_work/time_queue' %>
+  <% elsif @query_view == 'board' %>
+    <%= render partial: 'my_work/board' %>
+  <% else %>
+    <%= render partial: 'my_work/done_period' if @view == 'done' %>
+    <% top_target = @view != 'week' && @sections.detect(&:quick_add) %>
+    <%= render partial: 'my_work/quick_add', locals: { section: top_target } if top_target %>
+
+    <p class="mw-empty"<%= ' hidden' unless @sections.all? { |s| s.items.empty? } %>><%= my_work_empty_text(@view) %></p>
+
+    <% @sections.each do |section| %>
+      <%= render partial: 'my_work/section', locals: { section: section } %>
+    <% end %>
+    <% if @view == 'done' && @paginator %>
+      <div class="mw-pagination"><span class="pagination"><%= pagination_links_full @paginator, @paginator.item_count, per_page_links: false %></span></div>
+    <% end %>
+    <% if @view == 'done' %>
+      <% other_formats_links do |f| %>
+        <%= f.link_to_with_query_parameters 'CSV' %>
+        <%= f.link_to_with_query_parameters 'PDF' %>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

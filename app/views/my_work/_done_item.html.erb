@@ -1,0 +1,24 @@
+<li class="mw-item mw-item--done<%= ' mw-item--issue' if item.issue? %>" id="mw-<%= item.dom_id %>" data-dom="<%= item.dom_id %>" data-kind="<%= item.kind %>" data-id="<%= item.id %>">
+  <% if item.task? && !item.converted_issue_id %>
+    <button type="button" class="mw-check mw-check--done" data-mw-action="uncomplete" title="<%= l(:label_my_work_restore) %>"></button>
+  <% else %>
+    <span class="mw-check mw-check--done mw-check--disabled"></span>
+  <% end %>
+  <div class="mw-main">
+    <div class="mw-subject">
+      <% if item.issue? %>
+        <%= link_to "##{item.id} #{item.subject}", issue_path(item.id), class: 'mw-title' %>
+      <% else %>
+        <span class="mw-title"><%= item.subject %></span>
+      <% end %>
+    </div>
+    <div class="mw-meta">
+      <span class="mw-done-at"><%= l(:label_my_work_completed_at, time: format_time(item.completed_at, false)) %></span>
+      <% if item.project %><span class="mw-project"><%= item.project.name %></span><% end %>
+      <% if item.reopened? %><span class="mw-reopened"><%= l(:label_my_work_reopened) %></span><% end %>
+      <% if item.converted_issue_id %>
+        <%= link_to l(:label_my_work_converted_to, id: item.converted_issue_id), issue_path(item.converted_issue_id), class: 'mw-converted' %>
+      <% end %>
+    </div>
+  </div>
+</li>

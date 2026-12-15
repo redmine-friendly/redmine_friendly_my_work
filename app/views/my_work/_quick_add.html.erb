@@ -1,0 +1,15 @@
+<form class="mw-quick-add<%= ' mw-quick-add--compact' if local_assigns[:compact] %>" data-mw-target="<%= section.key %>" data-mw-date="<%= section.date&.iso8601 %>" autocomplete="off">
+  <div class="mw-qa-row">
+    <span class="mw-qa-plus">+</span>
+    <input type="text" name="subject" class="mw-qa-input" maxlength="255" placeholder="<%= local_assigns[:compact] ? l(:label_my_work_add_task_short) : l(:label_my_work_add_task_placeholder) %>">
+  </div>
+  <div class="mw-qa-bar" hidden>
+    <button type="button" class="mw-qa-btn" data-mw-qa="planned_date"><%= l(:label_my_work_plan) %></button>
+    <button type="button" class="mw-qa-btn" data-mw-qa="due_date"><%= l(:label_my_work_due) %></button>
+    <button type="button" class="mw-qa-btn" data-mw-qa="priority"><%= l(:label_my_work_priority) %></button>
+    <button type="button" class="mw-qa-btn" data-mw-qa="description"><%= l(:label_my_work_note) %></button>
+    <span class="mw-qa-chips"></span>
+    <button type="submit" class="mw-btn mw-btn--primary mw-qa-submit" disabled><%= l(:label_my_work_add) %></button>
+  </div>
+  <textarea name="description" class="mw-qa-note" rows="2" hidden placeholder="<%= l(:label_my_work_note) %>"></textarea>
+</form>

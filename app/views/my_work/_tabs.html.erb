@@ -1,0 +1,10 @@
+<nav class="mw-tabs">
+  <% my_work_tabs.each do |key, path, count, overdue, stale| %>
+    <%= link_to path, class: "mw-tab#{' selected' if key == @view}" do %>
+      <span><%= l(:"label_my_work_view_#{key}") %></span>
+      <% unless count.nil? %><span class="mw-count" data-mw-count="<%= key %>"<%= ' hidden' unless count.to_i > 0 %>><%= count %></span><% end %>
+      <% unless overdue.nil? %><span class="mw-count mw-count--overdue" data-mw-count="overdue" title="<%= l(:label_my_work_overdue) %>"<%= ' hidden' unless overdue.to_i > 0 %>><%= overdue %></span><% end %>
+      <% unless stale.nil? %><span class="mw-count mw-count--stale" data-mw-count="stale" title="<%= l(:label_my_work_stale) %>"<%= ' hidden' unless stale.to_i > 0 %>><%= stale %></span><% end %>
+    <% end %>
+  <% end %>
+</nav>

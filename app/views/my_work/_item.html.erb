@@ -1,0 +1,50 @@
+<% today = item.today %>
+<% mw_can_convert = local_assigns.key?(:can_convert) ? can_convert : @can_convert %>
+<li class="mw-item mw-item--<%= item.kind %><%= ' mw-item--overdue' if item.overdue? %>" id="<%= my_work_row_id(item, local_assigns[:section_kind], local_assigns[:board]) %>" data-dom="<%= item.dom_id %>"
+    data-kind="<%= item.kind %>" data-id="<%= item.id %>"
+    data-planned="<%= item.planned_date&.iso8601 %>" data-due="<%= item.due_date&.iso8601 %>"
+    data-priority="<%= item.priority_rank %>"<% if local_assigns[:draggable] %> draggable="true"<% end %><% if item.task? %> data-description="<%= item.record.description %>"<% end %>>
+  <% if item.completable? %>
+    <button type="button" class="mw-check" data-mw-action="<%= item.issue? ? 'issue-complete' : 'complete' %>" title="<%= l(:label_my_work_complete) %>"></button>
+  <% else %>
+    <span class="mw-check mw-check--disabled"></span>
+  <% end %>
+  <div class="mw-main">
+    <div class="mw-subject">
+      <% if item.issue? %>
+        <%= link_to "##{item.id}", issue_path(item.record), class: 'mw-issue-id' %>
+        <%= link_to item.subject, issue_path(item.record), class: 'mw-title' %>
+      <% else %>
+        <span class="mw-title" data-mw-action="edit"><%= item.subject %></span>
+      <% end %>
+    </div>
+    <div class="mw-meta">
+      <% if item.project %><span class="mw-badge mw-badge--project"><%= item.project.name %></span><% end %>
+      <% if item.group_assignee %><span class="mw-badge mw-badge--group"><%= item.group_assignee.name %></span><% end %>
+      <% if item.planned_date %><span class="mw-plan<%= ' mw-plan--stale' if item.stale_plan? %>"><%= l(:label_my_work_planned_short) %> <%= my_work_date_label(item.planned_date, today) %></span><% end %>
+      <% if item.due_date && item.due_date != item.planned_date %><span class="mw-due"><%= l(:label_my_work_due_short) %> <%= my_work_date_label(item.due_date, today) %></span><% end %>
+      <% if item.task? && item.planned_date.nil? && item.due_date %><span class="mw-flag mw-flag--unplanned"><%= l(:label_my_work_unplanned) %></span><% end %>
+      <% if item.overdue? %><span class="mw-flag mw-flag--overdue"><%= l(:label_my_work_overdue_days, count: item.overdue_days) %></span><% end %>
+      <% if item.planned_after_due? %><span class="mw-flag mw-flag--warn"><%= l(:label_my_work_planned_after_due) %></span><% end %>
+      <% if (p = my_work_priority_label(item.priority_rank)) %><span class="mw-flag mw-flag--priority-<%= item.priority_rank %>"><%= p %></span><% end %>
+      <% if item.task? && item.record.checklist? %><span class="mw-flag mw-flag--checklist<%= ' mw-flag--checklist-done' if item.record.checklist_done == item.record.checklist_total %>" title="<%= l(:label_my_work_checklist) %>"><%= item.record.checklist_done %>/<%= item.record.checklist_total %></span><% end %>
+    </div>
+  </div>
+  <% if local_assigns[:board] %><button type="button" class="mw-more" title="<%= l(:label_my_work_more) %>" aria-haspopup="menu">&hellip;</button><% end %>
+  <div class="mw-actions">
+    <% if MyWork.time_tracking_enabled? %>
+      <button type="button" data-mw-action="timer" title="<%= l(:label_my_work_timer_start) %>" class="mw-act mw-act--timer"><span class="mw-icon-play"><%= my_work_icon(:play) %></span><span class="mw-icon-stop"><%= my_work_icon(:stop) %></span></button>
+    <% end %>
+    <button type="button" data-mw-action="<%= item.issue? ? 'issue-plan' : 'plan' %>" title="<%= l(:label_my_work_plan) %>" class="mw-act mw-act--plan"><%= my_work_icon(:plan) %></button>
+    <% if item.task? %>
+      <button type="button" data-mw-action="priority" title="<%= l(:label_my_work_priority) %>" class="mw-act mw-act--priority"><%= my_work_icon(:priority) %></button>
+      <% if mw_can_convert.nil? || mw_can_convert %>
+        <button type="button" data-mw-action="convert" title="<%= l(:label_my_work_convert) %>" class="mw-act mw-act--convert"><%= my_work_icon(:convert) %></button>
+      <% end %>
+      <button type="button" data-mw-action="edit" title="<%= l(:label_my_work_edit) %>" class="mw-act mw-act--edit"><%= my_work_icon(:edit) %></button>
+      <button type="button" data-mw-action="delete" title="<%= l(:label_my_work_delete) %>" class="mw-act mw-act--delete"><%= my_work_icon(:delete) %></button>
+    <% else %>
+      <%= link_to my_work_icon(:open), issue_path(item.record), title: l(:label_my_work_open), class: 'mw-act mw-act--open' %>
+    <% end %>
+  </div>
+</li>

@@ -1,0 +1,16 @@
+<% side, days = @sections.partition { |s| s.kind != :day } %>
+<div class="mw-board">
+  <aside class="mw-board-side" aria-label="<%= l(:label_my_work_board_side) %>">
+    <button type="button" class="mw-board-side-toggle" aria-expanded="true" title="<%= l(:label_my_work_board_side_toggle) %>"><%= l(:label_my_work_board_side) %></button>
+    <div class="mw-board-side-body">
+      <% side.each do |section| %>
+        <%= render partial: 'my_work/section', locals: { section: section } %>
+      <% end %>
+    </div>
+  </aside>
+  <div class="mw-board-days">
+    <% days.each do |section| %>
+      <%= render partial: 'my_work/section', locals: { section: section } %>
+    <% end %>
+  </div>
+</div>

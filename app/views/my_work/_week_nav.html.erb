@@ -1,0 +1,13 @@
+<div class="mw-week-nav">
+  <%= link_to '&lsaquo;'.html_safe, my_work_view_path('week', start: (@week_start - 7).iso8601), class: 'mw-week-prev', title: l(:label_my_work_prev_week) %>
+  <%= link_to l(:label_my_work_this_week), my_work_view_path('week'), class: "mw-week-current#{' selected' if @query.current_week?(@week_start)}" %>
+  <%= link_to '&rsaquo;'.html_safe, my_work_view_path('week', start: (@week_start + 7).iso8601), class: 'mw-week-next', title: l(:label_my_work_next_week) %>
+  <span class="mw-week-range"><%= format_date(@week_start) %> - <%= format_date(@week_start + 6) %></span>
+  <span class="mw-layout" role="group" aria-label="<%= l(:label_my_work_layout) %>">
+    <button type="button" class="mw-layout-btn" data-mw-layout="list" aria-pressed="<%= @layout == 'list' %>"><%= l(:label_my_work_layout_list) %></button>
+    <button type="button" class="mw-layout-btn" data-mw-layout="board" aria-pressed="<%= @layout == 'board' %>"><%= l(:label_my_work_layout_board) %></button>
+    <% if User.current.allowed_to?(:view_calendar, nil, global: true) %>
+      <%= link_to l(:label_my_work_layout_month), my_work_calendar_path(start: @week_start.iso8601), class: 'mw-layout-btn mw-month-link', title: l(:label_my_work_layout_month_title) %>
+    <% end %>
+  </span>
+</div>

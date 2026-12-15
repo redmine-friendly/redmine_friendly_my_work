@@ -1,0 +1,18 @@
+<% if User.current.logged? && MyWork.enabled? %>
+<% mw_v = MyWork::IssueFormPlan.field_values(User.current, issue, params) %>
+<% mw_t = User.current.today %>
+<% mw_chips = [[:label_my_work_today, mw_t], [:label_my_work_tomorrow, mw_t + 1],
+               [:label_my_work_next_week_short, mw_t.beginning_of_week(:monday) + 7]] %>
+<p class="mw-form-plan" id="mw-form-plan">
+  <label for="my_work_plan_date"><%= l(:label_my_work_my_plan) %></label>
+  <input type="date" id="my_work_plan_date" name="my_work_plan[date]" value="<%= mw_v[:date] %>"
+         min="1900-01-01" max="9999-12-31" title="<%= l(:label_my_work_my_plan_hint) %>">
+  <input type="hidden" id="my_work_plan_orig" name="my_work_plan[orig]" value="<%= mw_v[:orig] %>">
+  <span class="mw-form-plan-chips">
+  <% mw_chips.each do |key, day| %>
+    <button type="button" class="mw-form-plan-chip" data-mw-plan-iso="<%= day.iso8601 %>"
+            aria-pressed="<%= mw_v[:date] == day.iso8601 %>" title="<%= day_name(day.wday)[0, 2] %>"><%= l(key) %></button>
+  <% end %>
+  </span>
+</p>
+<% end %>

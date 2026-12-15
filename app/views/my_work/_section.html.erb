@@ -1,0 +1,28 @@
+<% board = @query_view == 'board' %>
+<% weekend = section.kind == :day && [0, 6].include?(section.date.wday) %>
+<% collapsible = section.collapse_key.present? %>
+<% collapsed = collapsible && !section.open_default %>
+<section class="mw-section mw-section--<%= section.kind %><%= ' mw-section--collapsible' if collapsible %><%= ' mw-section--collapsed' if collapsed %><%= ' mw-section--weekend' if weekend %><%= ' mw-section--past' if section.past %><%= ' mw-section--qa' if section.quick_add %><%= ' mw-section--empty' if section.items.empty? %><%= ' mw-section--manual' if section.manual %><%= ' mw-section--current' if section.kind == :day && section.date == @today %>"
+         data-mw-section="<%= section.key %>" data-mw-date="<%= section.date&.iso8601 %>"<% if section.bucket %> data-mw-bucket="<%= section.bucket %>"<% end %><% if section.droppable %> data-mw-drop="1"<% end %><% if section.accepts %> data-mw-accept="<%= section.accepts %>"<% end %><% if collapsible %> data-mw-collapse="<%= section.collapse_key %>"<% if section.open_default %> data-mw-open="1"<% end %><% end %>>
+  <h3 class="mw-section-title">
+    <% if collapsible %>
+      <button type="button" class="mw-section-toggle" aria-expanded="<%= collapsed ? 'false' : 'true' %>">
+        <%= my_work_section_title(section, @today) %>
+        <span class="mw-section-count"><%= section.items.size %></span>
+      </button>
+    <% else %>
+      <%= my_work_section_title(section, @today) %>
+      <span class="mw-section-count"><%= section.items.size %></span>
+      <% if section.manual %><button type="button" class="mw-section-auto" title="<%= l(:label_my_work_sort_auto) %>"><%= l(:label_my_work_sort_auto) %></button><% end %>
+    <% end %>
+  </h3>
+  <% if @view == 'week' && section.quick_add %>
+    <%= render partial: 'my_work/quick_add', locals: { section: section, compact: board } %>
+  <% end %>
+  <ul class="mw-list">
+    <% section.items.each do |item| %>
+      <%= render partial: section.kind == :done_day ? 'my_work/done_item' : 'my_work/item', locals: { item: item, board: board, draggable: my_work_draggable?(@query_view, section), section_kind: section.kind } %>
+    <% end %>
+  </ul>
+  <% if collapsible %><button type="button" class="mw-section-more" hidden></button><% end %>
+</section>

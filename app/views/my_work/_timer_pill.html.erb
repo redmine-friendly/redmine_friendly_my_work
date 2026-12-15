@@ -1,0 +1,10 @@
+<% mw_info = seg && MyWork::SegmentPresenter.new(seg, User.current) %>
+<div class="mw-timer mw-timer--badge" data-mode="<%= inline ? 'inline' : 'redirect' %>"
+     data-started="<%= seg&.started_at&.utc&.iso8601 %>"<% if inline %> data-running="<%= mw_info ? mw_info.as_json.to_json : '' %>"<% end %>
+     data-stop-url="<%= my_work_timer_stop_path %>" data-time-url="<%= my_work_view_path('time') %>"
+     data-long-title="<%= l(:label_my_work_timer_long) %>"<%= ' hidden' unless seg %>>
+  <span class="mw-timer-run">
+    <a class="mw-timer-label" href="<%= my_work_path %>"><span class="mw-timer-elapsed">0:00</span> &middot; <span class="mw-timer-text"><%= mw_info&.label %></span></a>
+    <button type="button" class="mw-timer-stop" title="<%= l(:label_my_work_timer_stop) %>"><svg class="mw-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6 6h12v12H6z"/></svg></button>
+  </span>
+</div>

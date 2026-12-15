@@ -1,0 +1,57 @@
+<% t = @today %>
+<% next_monday = t.beginning_of_week(:monday) + 7 %>
+<%= javascript_tag do %>
+window.MyWorkConfig = <%= raw({
+  urls: {
+    tasks: my_work_tasks_path,
+    order: my_work_order_path,
+    task: "#{Redmine::Utils.relative_url_root}/my-work/tasks/__ID__",
+    issue: "#{Redmine::Utils.relative_url_root}/my-work/issues/__ID__",
+    timerStart: my_work_timer_start_path,
+    timerStop: my_work_timer_stop_path,
+    timeLog: my_work_time_log_path,
+    timeTargets: my_work_time_targets_path,
+    timeRow: my_work_time_row_path,
+    timeSegment: "#{Redmine::Utils.relative_url_root}/my-work/time/segments/__ID__",
+    timeSegments: my_work_time_segments_path,
+    time: my_work_view_path('time'),
+    search: my_work_search_path,
+    issuePage: "#{Redmine::Utils.relative_url_root}/issues/__ID__"
+  },
+  view: @query_view,
+  canConvert: !!@can_convert,
+  timer: { enabled: MyWork.time_tracking_enabled?, logId: params[:log].to_s[/\A\d+\z/] },
+  start: @week_start&.iso8601,
+  board: (@view == 'week' ? { cookiePath: "#{Redmine::Utils.relative_url_root}/my-work", sideKey: 'mw-board-side-open' } : nil),
+  dates: {
+    today: { iso: t.iso8601, day: day_name(t.wday)[0, 2] },
+    tomorrow: { iso: (t + 1).iso8601, day: day_name((t + 1).wday)[0, 2] },
+    nextWeek: { iso: next_monday.iso8601, day: day_name(next_monday.wday)[0, 2] }
+  },
+  i18n: {
+    today: l(:label_my_work_today), tomorrow: l(:label_my_work_tomorrow),
+    nextWeek: l(:label_my_work_next_week_short), pick: l(:label_my_work_pick_date),
+    remove: l(:label_my_work_remove), plan: l(:label_my_work_plan), due: l(:label_my_work_due),
+    priority: l(:label_my_work_priority), priorities: [l(:label_my_work_priority_normal), l(:label_my_work_priority_high), l(:label_my_work_priority_urgent)],
+    done: l(:label_my_work_done_toast), undo: l(:label_my_work_undo), restored: l(:label_my_work_restored_toast), deleteConfirm: l(:label_my_work_delete_confirm),
+    error: l(:label_my_work_error), save: l(:button_save), cancel: l(:button_cancel),
+    convertTitle: l(:label_my_work_convert), convert: l(:label_my_work_convert_submit),
+    project: l(:field_project), tracker: l(:field_tracker), assignee: l(:field_assigned_to),
+    dueDate: l(:field_due_date), nobody: l(:label_my_work_unassigned), visibleTo: l(:label_my_work_convert_visible),
+    fullForm: l(:label_my_work_full_form), descriptionStays: l(:label_my_work_description_stays),
+    converted: l(:label_my_work_converted_toast), convertedChecklistStays: l(:label_my_work_converted_checklist_stays), subject: l(:field_subject), note: l(:label_my_work_note),
+    addedElsewhere: l(:label_my_work_added_elsewhere), sortAuto: l(:label_my_work_sort_auto),
+    showMore: l(:label_my_work_show_more, n: '%{n}'),
+    timerStart: l(:label_my_work_timer_start), timerStop: l(:label_my_work_timer_stop),
+    timeLog: l(:label_my_work_time_log), timeLater: l(:label_my_work_time_later),
+    timeLogged: l(:label_my_work_time_logged_toast), timeDeleteConfirm: l(:label_my_work_time_delete_confirm),
+    targetPlaceholder: l(:label_my_work_target_placeholder), targetProject: l(:label_my_work_target_project, name: '%{name}'),
+    timeFullForm: l(:label_my_work_time_full_form), loggedToday: l(:label_my_work_time_logged_today, hours: '%{hours}'),
+    task: l(:label_my_work_calendar_task), planned: l(:label_my_work_planned_short), dueField: l(:label_my_work_due),
+    complete: l(:label_my_work_complete), delete: l(:label_my_work_delete), close: l(:label_my_work_close),
+    reopen: l(:label_my_work_calendar_reopen), searchIssues: l(:label_my_work_search_issues),
+    searchTasks: l(:label_my_work_search_tasks), searchEmpty: l(:label_my_work_search_empty),
+    searchClosed: l(:label_my_work_search_closed), searchDone: l(:label_my_work_search_done)
+  }
+}.to_json) %>;
+<% end %>

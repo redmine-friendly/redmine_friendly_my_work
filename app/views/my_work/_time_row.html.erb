@@ -1,0 +1,39 @@
+<% project = row.target_project %>
+<% acts = project ? targets.activities(project) : { activities: [], activity_id: nil } %>
+<li class="mw-trow" data-segment-ids="<%= row.segment_ids.join(',') %>" data-day="<%= row.day.iso8601 %>">
+  <input type="checkbox" class="mw-trow-check" checked aria-label="<%= l(:label_my_work_time_log) %>">
+  <div class="mw-trow-main">
+    <div class="mw-trow-target">
+      <input type="hidden" class="mw-trow-issue" value="<%= row.issue&.id %>">
+      <input type="hidden" class="mw-trow-project" value="<%= row.issue ? '' : row.project&.id %>">
+      <span class="mw-trow-label"><%= row.label %></span>
+      <button type="button" class="mw-link mw-trow-change"><%= l(:label_my_work_target_change) %></button>
+    </div>
+    <div class="mw-trow-fields">
+      <input type="text" class="mw-trow-hours" inputmode="decimal" size="5" value="<%= format('%.2f', row.hours) %>" aria-label="<%= l(:field_hours) %>">
+      <select class="mw-trow-activity" aria-label="<%= l(:field_activity) %>"<%= ' disabled' if acts[:activities].empty? %>>
+        <% acts[:activities].each do |a| %>
+          <option value="<%= a[:id] %>"<%= ' selected' if a[:id] == acts[:activity_id] %>><%= a[:name] %></option>
+        <% end %>
+      </select>
+      <input type="date" class="mw-trow-date" value="<%= row.day.iso8601 %>" aria-label="<%= l(:field_spent_on) %>">
+      <input type="text" class="mw-trow-comments" maxlength="1024" value="<%= row.comments %>" aria-label="<%= l(:field_comments) %>">
+    </div>
+    <div class="mw-trow-meta">
+      <span class="mw-trow-times"><%= my_work_segment_times(row) %></span>
+      <% unless row.single? %><span class="mw-trow-count"><%= l(:label_my_work_time_segments, count: row.segments.size) %></span><% end %>
+    </div>
+    <ul class="mw-trow-errors" hidden></ul>
+  </div>
+  <div class="mw-actions">
+    <% if row.single? %>
+      <% s = row.segments.first %>
+      <button type="button" class="mw-act mw-trow-edit" title="<%= l(:label_my_work_time_edit) %>"
+              data-started="<%= User.current.convert_time_to_user_timezone(s.started_at).strftime('%Y-%m-%dT%H:%M') %>"
+              data-stopped="<%= User.current.convert_time_to_user_timezone(s.stopped_at).strftime('%Y-%m-%dT%H:%M') %>"><%= my_work_icon(:clock) %></button>
+    <% else %>
+      <button type="button" class="mw-act mw-trow-split" title="<%= l(:label_my_work_time_split) %>"><%= my_work_icon(:split) %></button>
+    <% end %>
+    <button type="button" class="mw-act mw-trow-delete" title="<%= l(:label_my_work_delete) %>"><%= my_work_icon(:delete) %></button>
+  </div>
+</li>

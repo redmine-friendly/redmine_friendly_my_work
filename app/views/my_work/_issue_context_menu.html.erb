@@ -1,0 +1,19 @@
+<% if User.current.logged? && MyWork.enabled? && MyWork::IssueActions.list_back?(back) && issues.present? %>
+<% mw_ids = issues.map(&:id).join(',') %>
+<% mw_t = User.current.today %>
+<% if issues.size == 1 && MyWork::IssueActions.can_time?(User.current, issues.first) %>
+  <li><a href="#" class="icon icon-time mw-cm-timer" data-mw-action="timer" data-issue-id="<%= issues.first.id %>"><%= sprite_icon('time', l(:label_my_work_timer_start)) %></a></li>
+<% end %>
+  <li class="folder mw-cm-plan">
+    <%# core sprite has no calendar icon; inline svg styled like sprite icons %>
+    <a href="#" class="submenu icon"><svg class="s18 icon-svg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16"/></svg><span class="icon-label"><%= l(:label_my_work_plan) %></span></a>
+    <span class="icon-only"><%= sprite_icon('angle-right', rtl: true) %></span>
+    <ul>
+      <li><a href="#" data-mw-action="plan" data-ids="<%= mw_ids %>" data-date="<%= mw_t.iso8601 %>"><%= l(:label_my_work_today) %></a></li>
+      <li><a href="#" data-mw-action="plan" data-ids="<%= mw_ids %>" data-date="<%= (mw_t + 1).iso8601 %>"><%= l(:label_my_work_tomorrow) %></a></li>
+      <li><a href="#" data-mw-action="plan" data-ids="<%= mw_ids %>" data-date="<%= (mw_t.beginning_of_week(:monday) + 7).iso8601 %>"><%= l(:label_my_work_next_week_short) %></a></li>
+      <li><a href="#" data-mw-action="plan-pick" data-ids="<%= mw_ids %>"><%= l(:label_my_work_pick_date) %></a></li>
+      <li><a href="#" data-mw-action="plan" data-ids="<%= mw_ids %>" data-date=""><%= l(:label_my_work_unplan) %></a></li>
+    </ul>
+  </li>
+<% end %>

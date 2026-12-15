@@ -1,0 +1,34 @@
+<% if User.current.logged? && MyWork.enabled? && MyWork::IssueActions.page?(controller) %>
+<% mw_t = User.current.today %>
+<% mw_next = mw_t.beginning_of_week(:monday) + 7 %>
+<%= javascript_tag do %>
+window.MyWorkIssueActions = <%= raw({
+  urls: {
+    plan: "#{Redmine::Utils.relative_url_root}/my-work/issues/__ID__/plan",
+    bulkPlan: bulk_plan_my_work_issues_path,
+    timerStart: my_work_timer_start_path,
+    timerStop: my_work_timer_stop_path,
+    time: my_work_view_path('time')
+  },
+  dates: {
+    today: { iso: mw_t.iso8601, day: day_name(mw_t.wday)[0, 2] },
+    tomorrow: { iso: (mw_t + 1).iso8601, day: day_name((mw_t + 1).wday)[0, 2] },
+    nextWeek: { iso: mw_next.iso8601, day: day_name(mw_next.wday)[0, 2] }
+  },
+  i18n: {
+    today: l(:label_my_work_today), tomorrow: l(:label_my_work_tomorrow),
+    nextWeek: l(:label_my_work_next_week_short), pick: l(:label_my_work_pick_date),
+    unplan: l(:label_my_work_unplan), plan: l(:label_my_work_plan), save: l(:button_save), cancel: l(:button_cancel),
+    timerStart: l(:label_my_work_timer_start), timerStop: l(:label_my_work_timer_stop),
+    notAssigned: l(:label_my_work_not_assigned), switched: l(:label_my_work_timer_switched),
+    saved: l(:label_my_work_plan_saved), error: l(:label_my_work_error)
+  }
+}.to_json) %>;
+<% end %>
+<%= stylesheet_link_tag 'issue_actions', plugin: 'redmine_friendly_my_work' %>
+<%= javascript_include_tag 'issue_actions', plugin: 'redmine_friendly_my_work' %>
+<% end %>
+<% if User.current.logged? && MyWork.enabled? && MyWork::IssueActions.form_page?(controller) %>
+<%= stylesheet_link_tag 'issue_form_plan', plugin: 'redmine_friendly_my_work' %>
+<%= javascript_include_tag 'issue_form_plan', plugin: 'redmine_friendly_my_work' %>
+<% end %>
