@@ -1,6 +1,17 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/redmine-friendly/brand/main/assets/logos/logo-dark.svg">
+  <img alt="Redmine Friendly" src="https://raw.githubusercontent.com/redmine-friendly/brand/main/assets/logos/logo-light.svg" width="260">
+</picture>
+
 # Redmine Friendly My Work
 
-A personal workspace for Redmine 6. "My work" shows on one page what you plan to do and when: your private personal tasks, the issues assigned to you that you planned for a day, and the issues you are waiting for from others. Redmine stays the system of record; My work is a private view on top of it that helps you spread the work over days. It works on its own; no other plugin is required.
+A personal workspace for Redmine 6 that shows on one page what you plan to do and when.
+
+[![Release](https://img.shields.io/github/v/release/redmine-friendly/redmine_friendly_my_work?color=C93630)](https://github.com/redmine-friendly/redmine_friendly_my_work/releases/latest)
+![Redmine 6.0 or newer](https://img.shields.io/badge/Redmine-6.0%2B-142B49)
+[![License: GPL-2.0](https://img.shields.io/github/license/redmine-friendly/redmine_friendly_my_work?color=52647A)](LICENSE)
+
+"My work" brings together your private personal tasks, the issues assigned to you that you planned for a day, and the issues you are waiting for from others. Redmine stays the system of record; My work is a private view on top of it that helps you spread the work over days. It works on its own; no other plugin is required.
 
 ## Features
 
@@ -58,7 +69,7 @@ Recommended first steps in Administration > Plugins > Redmine Friendly My Work >
 1. Choose the closed status for "done" for each tracker (`completed_status_map`).
 2. Decide whether the timer is used (`time_tracking_enabled`).
 
-## Settings
+## Configuration
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -73,11 +84,11 @@ Recommended first steps in Administration > Plugins > Redmine Friendly My Work >
 | `time_tracking_enabled` | on | Switch for the timer. Off hides the timer and its pages; saved data is kept. |
 | `start_status_map` | empty | Per tracker: the status an issue moves to when a timer starts on it; empty means no change. Applied only to issues in the tracker's default status and only when the workflow allows it. |
 
-## Upgrading
+## Upgrade
 
 Replace the plugin directory with the new version, run the migration command from the installation steps again, precompile assets if you do so, and restart Redmine. Read `CHANGELOG.md` first.
 
-## Uninstalling
+## Uninstallation
 
 1. Remove the plugin's tables (this deletes all personal tasks, plans and timer records; time already logged to Redmine stays):
 
@@ -88,6 +99,14 @@ Replace the plugin directory with the new version, run the migration command fro
 2. Delete `plugins/redmine_friendly_my_work` and restart Redmine.
 
 To hide My work without losing data, switch off **Enabled** in the plugin settings instead.
+
+## Related projects
+
+- [Redmine Friendly Checklists](https://github.com/redmine-friendly/redmine_friendly_checklists): adds a checklist to personal tasks; it is copied to the issue when the task is converted.
+- [Redmine Friendly Support](https://github.com/redmine-friendly/redmine_friendly_support): with the theme, lets users create a personal task from the quick issue popup.
+- [Redmine Friendly Theme](https://github.com/redmine-friendly/redmine_friendly_theme): the theme of the same family.
+
+None of them is required: the plugin works on its own and with any theme.
 
 ## Development
 
@@ -103,6 +122,14 @@ JavaScript tests (`test/js/`) use Node.js with jsdom and page fixtures from the 
 RF_THEME_DIR=/path/to/redmine_friendly_theme node --test test/js/*.test.mjs
 ```
 
+## Contributing
+
+Bug reports and ideas are welcome in [issues](https://github.com/redmine-friendly/redmine_friendly_my_work/issues). Please read the [contributing guide](https://github.com/redmine-friendly/.github/blob/main/CONTRIBUTING.md) first.
+
 ## License
 
 GNU General Public License v2, see `LICENSE`. Copyright notice in `NOTICE`.
+
+---
+
+Part of the [Redmine Friendly](https://github.com/redmine-friendly) ecosystem.
