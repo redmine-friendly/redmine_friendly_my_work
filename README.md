@@ -13,6 +13,10 @@ A personal workspace for Redmine 6 that shows on one page what you plan to do an
 
 "My work" brings together your private personal tasks, the issues assigned to you that you planned for a day, and the issues you are waiting for from others. Redmine stays the system of record; My work is a private view on top of it that helps you spread the work over days. It works on its own; no other plugin is required.
 
+![Week view of My work with personal tasks and planned issues listed under each day](https://raw.githubusercontent.com/redmine-friendly/redmine_friendly_my_work/main/docs/images/my-work-week.png)
+
+The picture uses demo data and the [Redmine Friendly Theme](https://github.com/redmine-friendly/redmine_friendly_theme).
+
 ## Features
 
 - **Views:** Today (with an Overdue section), Inbox (personal tasks without a plan), Week (seven day sections, as a list or as a board with drag and drop), Waiting for, All and Completed.
