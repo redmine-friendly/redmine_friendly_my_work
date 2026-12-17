@@ -4,6 +4,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), versions fol
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-12-17
+
+### Changed
+
+- Tested with Redmine 7.0; no change in behaviour.
+- Fallback colours for other themes follow the new navy palette.
+
 ## [0.8.1] - 2026-10-20
 
 First public release.

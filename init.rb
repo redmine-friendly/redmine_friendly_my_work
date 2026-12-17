@@ -4,7 +4,7 @@ Redmine::Plugin.register :redmine_friendly_my_work do
   name 'Redmine Friendly My Work'
   author 'Michael Kalus'
   description 'Personal workspace: private personal tasks and personal planning of issues.'
-  version '0.8.1'
+  version '0.8.2'
   url 'https://github.com/redmine-friendly/redmine_friendly_my_work'
   author_url 'https://michaelkalus.cz'
   requires_redmine version_or_higher: '6.0'

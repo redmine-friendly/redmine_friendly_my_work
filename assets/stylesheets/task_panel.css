@@ -1,6 +1,6 @@
 .mw-panel {
-  --mw-panel-accent: var(--rf-accent, #4f46e5);
-  --mw-panel-accent-soft: var(--rf-accent-soft, #eef2ff);
+  --mw-panel-accent: var(--rf-accent, #142b49);
+  --mw-panel-accent-soft: var(--rf-accent-soft, #e8eef6);
   --mw-panel-text: var(--rf-text, #1f2433);
   --mw-panel-muted: var(--rf-text-3, #6b7280);
   --mw-panel-border: var(--rf-border, #d1d5db);

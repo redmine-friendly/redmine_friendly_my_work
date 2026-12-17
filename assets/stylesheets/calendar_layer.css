@@ -1,11 +1,11 @@
 .mw-cal-bar, .mw-cal-toggle, .cal, .mw-cal-toast {
-  --mw-cal-accent: var(--rf-accent, #4f46e5);
+  --mw-cal-accent: var(--rf-accent, #142b49);
   --mw-cal-text: var(--rf-text, #1f2433);
   --mw-cal-muted: var(--rf-text-3, #6b7280);
   --mw-cal-border: var(--rf-border, #d1d5db);
   --mw-cal-surface: var(--rf-surface, #fff);
   --mw-cal-over: var(--rf-due-over-fg, #dc2626);
-  --mw-cal-accent-soft: var(--rf-accent-soft, #eef2ff);
+  --mw-cal-accent-soft: var(--rf-accent-soft, #e8eef6);
 }
 .mw-cal-bar { display: flex; justify-content: flex-end; margin: 0 0 8px; }
 .mw-cal-toggle {

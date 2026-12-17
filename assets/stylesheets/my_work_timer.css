@@ -1,4 +1,4 @@
-.mw-timer { --mw-t-accent: var(--rf-accent, #2563eb); --mw-t-warn: var(--rf-warn-fg, #d97706); --mw-t-bg: var(--rf-surface, #fff); --mw-t-border: var(--rf-border, #e5e7eb); display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+.mw-timer { --mw-t-accent: var(--rf-accent, #142b49); --mw-t-warn: var(--rf-warn-fg, #d97706); --mw-t-bg: var(--rf-surface, #fff); --mw-t-border: var(--rf-border, #e5e7eb); display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
 .mw-timer-run { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 12px; border: 1px solid var(--mw-t-accent); border-radius: 999px; background: var(--mw-t-bg); color: var(--mw-t-accent); }
 .mw-timer-start { display: inline-flex; align-items: center; gap: 6px; }
 .mw-timer-start .mw-icon { flex: none; width: 14px; height: 14px; }

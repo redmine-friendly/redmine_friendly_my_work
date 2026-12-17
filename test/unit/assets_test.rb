@@ -134,7 +134,7 @@ class AssetsTest < ActiveSupport::TestCase
     css = File.read(File.join(ROOT, 'assets/stylesheets/my_work.css'))
     assert_no_match(/\.mw-act[^{]*::before/, css)
     assert_match(/\.mw-act \{[^}]*color: var\(--rf-text-3, #8c959f\)/, css)
-    assert_match(/\.mw-act:hover, \.mw-act:focus-visible \{[^}]*color: var\(--rf-accent, #6d5bd0\)/, css)
+    assert_match(/\.mw-act:hover, \.mw-act:focus-visible \{[^}]*color: var\(--rf-accent, #142b49\)/, css)
   end
 
   def test_board_css_never_scrolls_the_page
@@ -352,7 +352,7 @@ class AssetsTest < ActiveSupport::TestCase
     assert_includes panel, 'function sideMode() { return !!window.RF; }'
     assert_no_match(/innerHTML/, panel)
     assert_no_match %r{['"]/my-work}, panel
-    assert_includes css, 'var(--rf-accent, #4f46e5)'
+    assert_includes css, 'var(--rf-accent, #142b49)'
     assert_operator show.index("'task_panel'"), :<, show.index("javascript_include_tag 'my_work',")
     assert_operator hooks.index("'task_panel.js'"), :<, hooks.index("'calendar_layer.js'")
     assert_includes File.read(File.join(ROOT, 'assets/javascripts/my_work.js')), 'window.MyWorkTaskPanel.open({'

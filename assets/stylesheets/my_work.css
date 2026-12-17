@@ -1,12 +1,12 @@
 .mw, .mw-menu, .mw-dialog, .mw-toast {
-  --mw-accent: var(--rf-accent, #2563eb);
+  --mw-accent: var(--rf-accent, #142b49);
   --mw-bg: var(--rf-surface, #fff);
   --mw-muted: var(--rf-text-2, #6b7280);
   --mw-border: var(--rf-border, #e5e7eb);
   --mw-danger: var(--rf-err-fg, #dc2626);
   --mw-warn: var(--rf-warn-fg, #d97706);
   --mw-radius: var(--rf-radius, 8px);
-  --mw-accent-soft: var(--rf-accent-soft, #eef2ff);
+  --mw-accent-soft: var(--rf-accent-soft, #e8eef6);
   --mw-placeholder: var(--rf-text-3, #9aa1b2);
   --mw-control-height: 36px;
   --mw-control-font-size: 14px;
@@ -108,7 +108,7 @@
 .mw-actions { display: flex; gap: 2px; opacity: 0; transition: opacity 0.1s; }
 .mw-item:hover .mw-actions, .mw-item:focus-within .mw-actions { opacity: 1; }
 .mw-act { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--rf-text-3, #8c959f); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: none; }
-.mw-act:hover, .mw-act:focus-visible { color: var(--rf-accent, #6d5bd0); background-color: var(--mw-border); }
+.mw-act:hover, .mw-act:focus-visible { color: var(--rf-accent, #142b49); background-color: var(--mw-border); }
 .mw-act .mw-icon { display: block; width: 16px; height: 16px; pointer-events: none; }
 .mw-empty { color: var(--mw-muted); padding: 24px 0; text-align: center; }
 .mw-menu { position: absolute; z-index: 1000; min-width: 200px; background: var(--mw-bg); border: 1px solid var(--mw-border); border-radius: var(--mw-radius); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); padding: 4px 0; }

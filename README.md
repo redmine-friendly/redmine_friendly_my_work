@@ -5,10 +5,10 @@
 
 # Redmine Friendly My Work
 
-A personal workspace for Redmine 6 that shows on one page what you plan to do and when.
+A personal workspace for Redmine 6 and 7 that shows on one page what you plan to do and when.
 
 [![Release](https://img.shields.io/github/v/release/redmine-friendly/redmine_friendly_my_work?color=C93630)](https://github.com/redmine-friendly/redmine_friendly_my_work/releases/latest)
-![Redmine 6.0 or newer](https://img.shields.io/badge/Redmine-6.0%2B-142B49)
+![Redmine 6.0, 6.1 and 7.0](https://img.shields.io/badge/Redmine-6.0%20%7C%206.1%20%7C%207.0-142B49)
 [![License: GPL-2.0](https://img.shields.io/github/license/redmine-friendly/redmine_friendly_my_work?color=52647A)](LICENSE)
 
 **[Documentation](https://redmine-friendly.github.io/my-work/)**: installation, usage and settings with screenshots.
@@ -38,7 +38,7 @@ Personal tasks and personal plans are visible only to their owner; not even an a
 
 ## Requirements
 
-- Redmine 6.0 or newer (Ruby 3.3, Rails 7.2); developed and tested on 6.1.5
+- Redmine 6.0, 6.1 or 7.0; tested on 6.1.5 and 7.0.4
 - PostgreSQL (tested); other databases supported by Redmine are not tested yet
 
 No additional gems are needed.
