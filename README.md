@@ -11,6 +11,8 @@ A personal workspace for Redmine 6 that shows on one page what you plan to do an
 ![Redmine 6.0 or newer](https://img.shields.io/badge/Redmine-6.0%2B-142B49)
 [![License: GPL-2.0](https://img.shields.io/github/license/redmine-friendly/redmine_friendly_my_work?color=52647A)](LICENSE)
 
+**[Documentation](https://redmine-friendly.github.io/my-work/)**: installation, usage and settings with screenshots.
+
 "My work" brings together your private personal tasks, the issues assigned to you that you planned for a day, and the issues you are waiting for from others. Redmine stays the system of record; My work is a private view on top of it that helps you spread the work over days. It works on its own; no other plugin is required.
 
 ![Week view of My work with personal tasks and planned issues listed under each day](https://raw.githubusercontent.com/redmine-friendly/redmine_friendly_my_work/main/docs/images/my-work-week.png)
