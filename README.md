@@ -17,6 +17,10 @@ A personal workspace for Redmine 6 and 7 that shows on one page what you plan to
 
 ![Week view of My work with personal tasks and planned issues listed under each day](https://raw.githubusercontent.com/redmine-friendly/redmine_friendly_my_work/main/docs/images/my-work-week.png)
 
+The same week as a board. The To plan column on the left collects overdue items, items without a date and your inbox; drag a card onto a day to plan it.
+
+![Week view of My work as a board with a To plan column and one column per day](https://raw.githubusercontent.com/redmine-friendly/redmine_friendly_my_work/main/docs/images/my-work-week-board.png)
+
 The picture uses demo data and the [Redmine Friendly Theme](https://github.com/redmine-friendly/redmine_friendly_theme).
 
 ## Features
